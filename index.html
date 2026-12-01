@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Soporte Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: manual de servicio. Barra lateral fija con el índice, contenido en una columna de lectura,
+   códigos en monoespaciada (HW-01, CASO-001) como en una hoja técnica. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#16202B; --muted:#55626E; --line:#CBD3DA;
+  --accent:#0A6A8A; --accent-ink:#FFFFFF; --accent-soft:#DCEBF1;
+  --ok:#1F6B3A; --ok-soft:#DDEEE2; --warn:#8A5300; --warn-soft:#F6E7CC; --crit:#A32A20; --crit-soft:#F6DEDB; --idle-soft:#E3E7EB;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161C; --surface:#18212A; --ink:#E6ECF1; --muted:#9BA8B4; --line:#2E3A46;
+    --accent:#5CB8D6; --accent-ink:#0B1318; --accent-soft:#17323D;
+    --ok:#7CCB95; --ok-soft:#173224; --warn:#E3B565; --warn-soft:#3A2C12; --crit:#F0958C; --crit-soft:#3D1D1A; --idle-soft:#232D37;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161C; --surface:#18212A; --ink:#E6ECF1; --muted:#9BA8B4; --line:#2E3A46;
+  --accent:#5CB8D6; --accent-ink:#0B1318; --accent-soft:#17323D;
+  --ok:#7CCB95; --ok-soft:#173224; --warn:#E3B565; --warn-soft:#3A2C12; --crit:#F0958C; --crit-soft:#3D1D1A; --idle-soft:#232D37;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:800}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100%}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.15}
+.brand span{color:var(--muted)}
+.search{display:flex;flex-direction:column;gap:6px}
+.search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{background:var(--bg)}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav a .mono{opacity:.8}
+.side footer{margin-top:auto;color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:4px}
+main{padding:40px clamp(16px,4vw,56px) 72px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.head{display:flex;flex-direction:column;gap:12px}
+.eyebrow{color:var(--accent);font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.lead{font-size:1.1rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+a.card,button.card{text-decoration:none;color:var(--ink);text-align:left;cursor:pointer}
+a.card:hover,button.card:hover{border-color:var(--accent)}
+.card p{color:var(--muted);font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--idle-soft);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.crit{background:var(--crit-soft);color:var(--crit)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.code{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.progress{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.progress div{height:10px;border-radius:3px;background:var(--idle-soft)}
+.progress div.done{background:var(--ok)}
+.progress div.doing{background:var(--warn)}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
+.sheet section{display:flex;flex-direction:column;gap:10px}
+.sheet ul,.sheet ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.flow{display:flex;flex-direction:column;gap:0;overflow-x:auto}
+.step{display:grid;grid-template-columns:minmax(220px,1fr) 70px minmax(200px,1fr);align-items:center;min-width:560px}
+.q{border:2px solid var(--accent);border-radius:8px;padding:12px 14px;background:var(--accent-soft);font-weight:500}
+.no{font-family:var(--mono);font-size:.75rem;font-weight:600;color:var(--crit);text-align:center;border-bottom:2px dashed var(--crit);margin:0 6px;padding-bottom:2px}
+.act{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg);font-size:.95rem}
+.yes{font-family:var(--mono);font-size:.75rem;font-weight:600;color:var(--ok);padding:6px 0 6px 28px;border-left:2px solid var(--ok);margin-left:24px}
+.end{align-self:flex-start;border-radius:999px;padding:10px 18px;background:var(--ok);color:var(--surface);font-weight:600}
+table{border-collapse:collapse;width:100%}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+dl div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+dt{font-weight:600}
+dd{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.back{align-self:flex-start;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.back:hover{border-color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:18px;color:var(--muted)}
+.col{display:flex;flex-direction:column;min-width:0}
+.top{background:var(--ink);color:var(--bg);padding:10px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em}
+.top b{font-weight:600}
+.top span{opacity:.85}
+.top .state{margin-left:auto;border:1px solid currentColor;border-radius:999px;padding:2px 10px;opacity:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kpis div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.kpis b{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{color:var(--muted);font-size:.9rem}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.method{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:m}
+.method li{counter-increment:m;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.method li::before{content:"PASO " counter(m);font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.method p{color:var(--muted);font-size:.93rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.meta div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.meta b{font-weight:600}
+.note{border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:14px 16px}
+.note ul{color:var(--ink)}
+.hero{--h-bg:#0D2733;--h-ink:#EAF3F7;--h-muted:#A9C1CC;--h-accent:#5CC3E3;--h-line:#24495A;background:var(--h-bg);color:var(--h-ink);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.hero-txt{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.hero-txt .eyebrow{color:var(--h-accent)}
+.hero-txt h1{font-size:clamp(2.2rem,5.5vw,3.6rem)}
+.hero-txt .lead{color:var(--h-muted)}
+.hero-art{background:#0A1F29;display:flex;align-items:center;justify-content:center;min-height:300px}
+.hero-art svg{width:100%;height:100%;max-height:440px;display:block}
+.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--h-line);border:1px solid var(--h-line);border-radius:8px;overflow:hidden}
+.hero-meta div{background:var(--h-bg);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.hero-meta span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--h-muted)}
+.hero-meta b{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--h-accent);color:var(--h-ink)}
+.btn.primary{background:var(--h-accent);color:#062029}
+.btn:hover{filter:brightness(1.1)}
+.inst{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.author{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start}
+.photo{width:180px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--idle-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.85rem;padding:10px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.empty{border-style:dashed}
+.act-head{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc button{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:44px}
+.toc button:hover{border-color:var(--accent)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:8px}
+.cmp > div{border-radius:8px;padding:12px 14px;font-size:.95rem}
+.cmp .hd{font-family:var(--display);font-weight:800;font-size:1.15rem;color:#fff}
+.cmp .hd small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;opacity:.9}
+.cmp .hd.c{background:#1D4ED8}
+.cmp .hd.q{background:#B45309}
+.cmp .k{background:var(--ink);color:var(--bg);font-family:var(--display);font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center}
+.cmp .k.blank{background:none}
+.cmp .c{background:var(--surface);border:1px solid #9DB3F0}
+.cmp .q{background:var(--surface);border:1px solid #E6B57A}
+.cmp ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.concl{border-left:0;background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.shor-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.shor-steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.2rem;color:#fff}
+.dot.c{background:#1D4ED8}
+.dot.q{background:#B45309}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{font-size:.8rem;font-weight:600;color:#fff;border-radius:999px;padding:4px 12px}
+.example{background:#111827;color:#F3F4F6;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.example .mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.example .mods div{background:#1F2937;border-radius:6px;padding:10px;text-align:center}
+.example .mods div.hit{background:#B45309}
+.example .mods small{display:block;color:#D1D5DB;font-size:.8rem}
+.example .mods b{font-family:var(--display);font-size:1.6rem}
+.example .res{font-family:var(--display);font-weight:800;font-size:1.5rem;color:#FCD34D}
+.refl{background:var(--ok-soft);border:1px solid var(--ok);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.refl p{color:var(--ink)}
+.src{font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:200px;order:-1}
+}
+@media (max-width:640px){
+  .author{grid-template-columns:1fr}
+  .cmp{grid-template-columns:1fr}
+  .cmp .k.blank{display:none}
+  .cmp .k{order:0;justify-content:flex-start}
+  .example .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.essay{max-width:70ch;display:flex;flex-direction:column;gap:14px}
+.essay h3{font-size:1.45rem;line-height:1.2}
+.essay p{text-align:justify;hyphens:auto;line-height:1.7}
+.tools{width:100%;border-collapse:collapse}
+.tools td{vertical-align:middle}
+.ico{width:64px;height:64px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ico svg{width:40px;height:40px}
+.tool-name{font-weight:600}
+.cpu-table th,.cpu-table td{white-space:nowrap}
+.cpu-table td.pend{color:var(--muted);font-style:italic}
+.ph-mini{width:72px;height:72px;border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--muted);text-align:center;padding:4px}
+.cmd{font-family:var(--mono);font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  nav{flex-direction:row;flex-wrap:wrap}
+  .side footer{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="mono" id="codigo"></span>
+      <b>Portafolio de Soporte Técnico</b>
+      <span id="autor"></span>
+    </div>
+    <div class="search">
+      <label class="label" for="buscar">Buscar</label>
+      <input id="buscar" type="search" placeholder="Síntoma, código o término" autocomplete="off">
+    </div>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <footer id="pie"></footer>
+  </aside>
+  <div class="col"><header class="top" id="top"></header><main id="vista"></main></div>
+</div>
+
+<script>
+/* =====================================================================
+   CONTENIDO DEL PORTAFOLIO
+   Todo lo que muestra el sitio sale de este objeto. Para agregar un
+   laboratorio se añaden entradas aquí; no hace falta tocar el resto.
+   estado de sesión: "pendiente" | "en-curso" | "completada"
+   ===================================================================== */
+const DATA = {
+  documento: {
+    codigo: "KB-ST-001",
+    version: "0.5",
+    estado: "En desarrollo",
+    actualizado: "26/11/2026"
+  },
+  institucion: {
+    nombre: "Universidad Nacional Experimental de la Informática",
+    siglas: "UNETI",
+    carrera: "Ingeniería en Informática",
+    uc: "Arquitectura del Computador",
+    trayecto: "Trayecto 1",
+    periodo: "2026"
+  },
+  perfil: {
+    nombre: "Alfonzo Rojas",
+    rol: "Desarrollador Full Stack · Soporte y documentación técnica",
+    // Foto del autor como data URI (data:image/jpeg;base64,...). Vacío = recuadro pendiente.
+    foto: "",
+    presentacion: "Soy estudiante de Ingeniería en Informática en la UNETI y TSU en Administración, mención Informática. Trabajo en CORPOELEC, donde elaboro informes de gestión para los 24 estados y automatizo reportes en Excel, y desde 2021 desarrollo aplicaciones web como freelance. Armé este portafolio como un sitio web propio porque quería que funcionara como un manual de soporte de verdad, con buscador y guías que se puedan consultar, y no como un documento que se lee una vez.",
+    institucion: "TSU en Informática · Ingeniería en Informática (UNETI)",
+    ubicacion: "Guatire, Miranda, Venezuela",
+    github: "https://github.com/VexxLy",
+    resumen: "Desarrollador Full Stack con formación en informática y experiencia en automatización de reportes, documentación técnica y coordinación de equipos a nivel nacional. Este manual muestra mi forma de trabajar: procedimientos claros, diagnósticos ordenados y todo documentado.",
+    experiencia: [
+      { cargo: "Técnico", lugar: "CORPOELEC", periodo: "2022 – actualidad", d: "Elaboración de informes de gestión y reportes institucionales con alcance en los 24 estados. Automatización de reportes y formularios en Excel. Coordinación de entregas de datos con las gerencias estatales." },
+      { cargo: "Desarrollador Full Stack", lugar: "Freelance", periodo: "2021 – actualidad", d: "Desarrollo de aplicaciones web de principio a fin para clientes independientes." },
+      { cargo: "Experiencia previa", lugar: "Vera Vera Group", periodo: "2019 – 2021", d: "" }
+    ],
+    formacion: [
+      { t: "Ingeniería en Informática", lugar: "UNETI", periodo: "En curso" },
+      { t: "TSU en Administración, mención Informática", lugar: "IUTECP", periodo: "Culminado" }
+    ],
+    areas: ["Desarrollo web Full Stack", "Automatización de reportes en Excel", "Documentación técnica y de procesos", "Soporte y diagnóstico de equipos", "Coordinación de equipos distribuidos"],
+    idiomas: ["Español: nativo", "Inglés: medio-alto"]
+  },
+  resumen: {
+    proposito: "Estandarizar el diagnóstico y la solución de fallas en equipos de computación, para que cualquier técnico llegue al mismo resultado siguiendo el mismo procedimiento.",
+    alcance: "Hardware de equipos de escritorio y portátiles, sistema operativo y conectividad de red a nivel de usuario final.",
+    audiencia: "Técnicos de soporte de primer y segundo nivel, personal en formación y usuarios avanzados."
+  },
+  metodologia: [
+    { t: "Identificar el problema", d: "Recoger los síntomas, preguntar al usuario qué cambió y reproducir la falla." },
+    { t: "Plantear una causa probable", d: "Empezar por lo más simple y frecuente antes de sospechar de componentes costosos." },
+    { t: "Probar la hipótesis", d: "Confirmar o descartar la causa con una prueba concreta. Si se descarta, plantear otra." },
+    { t: "Aplicar la solución", d: "Definir el plan de acción, ejecutarlo y cambiar una sola cosa a la vez." },
+    { t: "Verificar el funcionamiento", d: "Comprobar que el equipo opera completo y aplicar medidas preventivas." },
+    { t: "Documentar el caso", d: "Registrar hallazgos, acciones y resultado en la bitácora de casos." }
+  ],
+  severidades: [
+    { nivel: "Crítica", cls: "crit", criterio: "Servicio detenido para varios usuarios o riesgo de pérdida de datos.", accion: "Atención inmediata y escalamiento a Nivel 3." },
+    { nivel: "Alta", cls: "crit", criterio: "Un usuario no puede trabajar: el equipo no enciende o no arranca.", accion: "Atención prioritaria por Nivel 1 o Nivel 2." },
+    { nivel: "Media", cls: "warn", criterio: "El equipo funciona con limitaciones: lentitud, fallas intermitentes.", accion: "Atención programada por Nivel 1." },
+    { nivel: "Baja", cls: "ok", criterio: "Consulta, ajuste de configuración o mejora sin impacto en el trabajo.", accion: "Atención por orden de llegada." }
+  ],
+  niveles: [
+    { n: "Nivel 1", d: "Primer contacto. Resuelve fallas comunes siguiendo las guías de este manual." },
+    { n: "Nivel 2", d: "Diagnóstico avanzado. Abre el equipo, reemplaza componentes y reinstala sistemas." },
+    { n: "Nivel 3", d: "Especialista o fabricante. Fallas de placa base, garantía y recuperación de datos." }
+  ],
+  cambios: [
+    { v: "0.5", fecha: "26/11/2026", d: "La Sesión 1 se organiza en tres laboratorios. Nuevo Laboratorio 1 (cuestionario de historia de la computación). Equipo 1 cargado en la tabla de CPU." },
+    { v: "0.4", fecha: "20/11/2026", d: "Laboratorio 2: ensayo crítico, tabla de identificación de CPU (en levantamiento) y tabla de herramientas de hardware y software." },
+    { v: "0.3", fecha: "20/11/2026", d: "Portada institucional, presentación del autor y Laboratorio 1 (organizador gráfico e infografía del algoritmo de Shor) con reflexiones de aprendizaje." },
+    { v: "0.2", fecha: "13/11/2026", d: "Presentación ejecutiva, metodología de diagnóstico, matriz de severidad, niveles de soporte y ficha técnica en las guías y perfil profesional del responsable." },
+    { v: "0.1", fecha: "13/11/2026", d: "Estructura base: secciones, buscador, glosario inicial y guía de ejemplo HW-01." }
+  ],
+  sesiones: [
+    { n: 1, sesion: 1, titulo: "Historia de la computación", estado: "completada",
+      resumen: "Cuestionario evaluado sobre los fundamentos y los personajes de la historia de la computación.",
+      actividades: [
+        { id: "LAB-01-A1", tipo: "Cuestionario", vista: "cuestionario", creado: "13/11/2026", publicado: "26/11/2026",
+          titulo: "Fundamentos e historia de la computación",
+          consigna: "Leer cada planteamiento y seleccionar la opción correcta.",
+          preguntas: [
+            ["Es una abstracción que nos permite escribir un programa para un computador.", "Lenguaje de programación", "Define las instrucciones en una forma que una persona puede escribir y que luego se traduce a lo que la máquina ejecuta."],
+            ["La estructura electrónica de los computadores se basa en el principio de:", "Álgebra booleana", "Los circuitos digitales trabajan con dos estados, 0 y 1, combinados con compuertas lógicas AND, OR y NOT."],
+            ["¿Quién es considerado(a) como el padre / la madre de la ciencia de la computación?", "Alan Turing", "Formalizó los conceptos de algoritmo y computación con la máquina de Turing (1936)."],
+            ["¿Qué personaje histórico propuso el primer concepto de calculadora en 1822?", "Charles Babbage", "Presentó ese año su máquina diferencial, diseñada para calcular tablas numéricas."],
+            ["¿Quién es considerado(a) como el padre / la madre de la programación?", "Ada Lovelace", "Escribió el primer algoritmo pensado para ser ejecutado por una máquina, la máquina analítica de Babbage."]
+          ],
+          fuentes: "Material de la sesión didáctica 1, UNETI.",
+          reflexion: [
+            "El cuestionario me sirvió para ubicar de dónde viene lo que estudiamos en el resto de la unidad. Babbage presentó su máquina diferencial en 1822, y Ada Lovelace escribió un algoritmo para la máquina analítica unos cien años antes de que existiera una computadora electrónica. La idea de programar es más vieja que el hardware que hoy la ejecuta.",
+            "La pregunta del álgebra booleana es la que más se conecta con el resto de este portafolio. Todo lo que aparece en las guías de diagnóstico, desde la ALU hasta la memoria, trabaja con dos estados, 0 y 1."
+          ] }
+      ] },
+    { n: 2, sesion: 1, titulo: "Computación clásica y cuántica", estado: "completada",
+      resumen: "Análisis comparativo entre computadoras actuales y computadores cuánticos, e infografía del algoritmo de Shor.",
+      actividades: [
+        { id: "LAB-02-A1", tipo: "Organizador gráfico", vista: "organizador", creado: "13/11/2026", publicado: "20/11/2026",
+          titulo: "Computadoras actuales vs. computadores cuánticos",
+          consigna: "Análisis comparativo de características, arquitectura, almacenamiento, dispositivos, programación, funcionamiento, modelos destacados, ventajas y desventajas, presentado en un organizador gráfico.",
+          filas: [
+          ["Características",
+            ["Procesa la información con bits que valen 0 o 1.", "Es determinista: la misma entrada siempre da el mismo resultado.", "Es una tecnología madura, estable y de uso general."],
+            ["Procesa la información con qubits, que pueden estar en superposición de 0 y 1.", "Es probabilística: el resultado aparece al medir y el cálculo se repite varias veces.", "Usa superposición, entrelazamiento e interferencia."]],
+          ["Arquitectura",
+            ["Modelo de Von Neumann: CPU, memoria, entrada/salida y buses.", "Transistores de silicio que forman compuertas lógicas (AND, OR, NOT).", "Funciona a temperatura ambiente."],
+            ["Procesador cuántico (QPU) dirigido por un computador clásico de control.", "Qubits superconductores, iones atrapados, fotones o átomos neutros.", "Los superconductores operan en criostatos, cerca del cero absoluto."]],
+          ["Almacenamiento",
+            ["RAM, SSD y HDD: los datos persisten y se pueden copiar.", "Con n bits se guarda una sola de las 2ⁿ combinaciones a la vez."],
+            ["No hay almacenamiento persistente: el estado se pierde en fracciones de segundo (decoherencia).", "Con n qubits se representan 2ⁿ estados al mismo tiempo.", "Un estado cuántico no se puede copiar (teorema de no clonación)."]],
+          ["Dispositivos",
+            ["PC, laptops, teléfonos, consolas y servidores.", "Centros de datos y supercomputadores.", "Al alcance de cualquier persona."],
+            ["Equipos de laboratorio con criostatos, láseres y electrónica de control.", "Se usan sobre todo por la nube: IBM Quantum, Amazon Braket, Azure Quantum.", "No existen equipos cuánticos de uso doméstico."]],
+          ["Programación",
+            ["Python, Java, C++, JavaScript y muchos otros lenguajes.", "Algoritmos con secuencias, condicionales y ciclos.", "Gran cantidad de herramientas, bibliotecas y programadores."],
+            ["Se diseñan circuitos de compuertas cuánticas (Hadamard, CNOT).", "Kits como Qiskit (IBM), Cirq (Google) y Q# (Microsoft), casi siempre desde Python.", "Exige álgebra lineal y nociones de mecánica cuántica."]],
+          ["Funcionamiento",
+            ["Ciclo de instrucción: buscar, decodificar y ejecutar.", "Evalúa las posibilidades una tras otra, o en paralelo con más núcleos.", "Muchas de sus operaciones lógicas son irreversibles."],
+            ["Tres etapas: preparar los qubits, aplicar compuertas y medir.", "La interferencia refuerza las respuestas correctas y cancela las erróneas.", "Las compuertas son reversibles; solo la medición es irreversible."]],
+          ["Modelos destacados",
+            ["Supercomputadores de exaescala: Frontier y El Capitan (EE. UU.).", "Procesadores Intel Core, AMD Ryzen y Apple Silicon.", "GPU para inteligencia artificial."],
+            ["IBM Condor (1.121 qubits), Heron (156) y Nighthawk (120, presentado en 2025).", "Google Sycamore (53 qubits, 2019) y Willow (105 qubits, 2024).", "Otros enfoques: IonQ y Quantinuum (iones), Microsoft (qubits topológicos)."]],
+          ["Ventajas",
+            ["Confiable, precisa y con muy pocos errores.", "Económica, portátil y fácil de programar.", "Sirve para casi cualquier tarea cotidiana."],
+            ["Acelera mucho ciertos problemas: factorización, búsqueda, optimización.", "Simula moléculas y materiales de forma natural (química, fármacos).", "Abre nuevas vías en criptografía y comunicación segura."]],
+          ["Desventajas",
+            ["Ciertos problemas le tomarían miles o millones de años.", "La miniaturización de los transistores se acerca a su límite físico.", "Los grandes centros de datos consumen mucha energía."],
+            ["Los qubits son frágiles: el ruido y la decoherencia producen errores.", "Es muy costosa y compleja de construir y mantener.", "Sigue siendo experimental y solo sirve para ciertos problemas."]]
+        ],
+          conclusion: "La computadora clásica seguirá siendo la herramienta de uso diario. El computador cuántico es un acelerador para problemas puntuales que hoy no tienen solución práctica, y siempre trabaja controlado por un sistema clásico.",
+          fuentes: "IBM Quantum (2025), Google Quantum AI (2024), CNN en Español (2025), WWWhat's New (2026).",
+          reflexion: [
+            "Al poner los dos modelos lado a lado, criterio por criterio, me quedó claro que el computador cuántico no es una PC más rápida. Funciona con otras reglas: una computadora clásica guarda un estado a la vez y siempre devuelve el mismo resultado, mientras que un computador cuántico trabaja con probabilidades y hay que repetir el cálculo para confiar en la respuesta.",
+            "El punto que más me hizo pensar fue el almacenamiento. Un qubit pierde su estado en fracciones de segundo y no se puede copiar, así que conceptos que doy por sentados en soporte, como guardar un respaldo o duplicar un disco, no aplican ahí.",
+            "Me quedo con que la base sigue siendo la arquitectura clásica. Hasta el procesador cuántico más avanzado necesita una computadora de las de siempre para controlarlo, y eso es lo que voy a seguir documentando en este manual."
+          ] },
+        { id: "LAB-02-A2", tipo: "Infografía", vista: "shor", creado: "13/11/2026", publicado: "20/11/2026",
+          titulo: "Algoritmo de Shor: funcionamiento y aplicación práctica",
+          consigna: "Investigar un algoritmo cuántico y presentar la explicación de su funcionamiento y su aplicación práctica en una infografía.",
+          fuentes: "Shor, P. W. (1994). Algorithms for quantum computation: discrete logarithms and factoring. Gidney, C. y Ekerå, M. (2019). How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. NIST (2024), estándares de criptografía poscuántica. GovInfoSecurity y Quantum Computing Report (2026), estimación de Alice & Bob.",
+          reflexion: [
+            "Elegí el algoritmo de Shor porque conecta directamente con algo que usamos todos los días: la seguridad de la banca en línea y de las páginas con HTTPS depende de que factorizar números enormes sea muy difícil.",
+            "Al estudiarlo entendí que el computador cuántico solo hace una parte del trabajo, que es encontrar el período de una función. Elegir el número de partida y calcular el máximo común divisor es aritmética clásica. Resolver el ejemplo de N = 15 paso a paso fue lo que me permitió ver la idea completa.",
+            "También me llevé una lección sobre cómo leer noticias de tecnología. Hoy ningún computador cuántico ha roto una clave real, pero la cantidad de qubits que se estima necesaria baja cada año. Por eso la migración a criptografía poscuántica ya es un tema de infraestructura, aunque la amenaza todavía no se haya concretado."
+          ] }
+      ] },
+    { n: 3, sesion: 1, titulo: "Arquitectura del computador", estado: "en-curso",
+      resumen: "Ensayo crítico sobre el futuro de la ingeniería en informática, identificación de la CPU en tres equipos y herramientas de hardware y software.",
+      actividades: [
+        { id: "LAB-03-A1", tipo: "Ensayo crítico", vista: "ensayo", creado: "20/11/2026", publicado: "20/11/2026",
+          titulo: "Futuro de la ingeniería en informática",
+          consigna: "Ensayo crítico de una cuartilla (25 líneas) sobre el futuro de la ingeniería en informática, considerando las nuevas tecnologías que están surgiendo en la arquitectura del computador, con un título llamativo.",
+          ensayoTitulo: "Silicio de sobra, software en deuda: el futuro de la ingeniería en informática",
+          ensayo: [
+            "Durante décadas, estudiar la arquitectura del computador era estudiar una sola pieza: la CPU de Von Neumann, con su unidad de control, su ALU y sus registros. Ese modelo sigue vigente, pero ya no alcanza para describir una laptop de 2026. El Panther Lake de Intel está armado con bloques fabricados por separado, los chiplets, y junto a la CPU trae una GPU y una unidad de procesamiento neuronal (NPU) de 50 TOPS. El Snapdragon X2 de Qualcomm, con arquitectura ARM, llega a 80 TOPS solo en su NPU.",
+            "Lo curioso es que esa potencia casi no se usa. La propia prensa especializada reconoce que pocas aplicaciones aprovechan las NPU. El hardware avanzó más rápido que el software, y creo que ahí está el futuro de nuestra carrera: programar para máquinas heterogéneas, donde cada tarea debe ir al componente que la resuelve gastando menos energía.",
+            "La arquitectura también se está abriendo. RISC-V es un conjunto de instrucciones libre, sin pago de licencias. Hoy se usa sobre todo en microcontroladores de electrodomésticos, pero Qualcomm compró en 2025 una empresa de chiplets RISC-V y Nvidia anunció soporte para él en CUDA. Para Venezuela, una arquitectura abierta permite estudiar y modificar diseños completos sin depender de un solo proveedor extranjero.",
+            "El próximo límite será la energía. La inteligencia artificial obliga a los centros de datos a consumir cada vez más electricidad y a disipar más calor. Por eso la computación fotónica, que procesa con luz, y la neuromórfica, inspirada en el cerebro, ya tienen prototipos, igual que la cuántica. Ninguna reemplazará pronto a la computadora clásica, pero quien no las conozca va a llegar tarde.",
+            "Mi postura es que el ingeniero en informática del futuro será un traductor entre arquitecturas distintas, más que un usuario de equipos cada vez más rápidos. Entender registros, buses y jerarquía de memoria no queda obsoleto: es lo que permite decidir si un cálculo va a la CPU, a la GPU, a la NPU o a la nube. La deuda está en el software, y pagarla nos toca a nosotros."
+          ],
+          fuentes: "Intel, Core Ultra Series 3 (Panther Lake), CES 2026. IEEE Spectrum (2025), Qualcomm Snapdragon X2. PCWorld (2026), Copilot laptops arrived in force at CES 2026. Digitimes (2026), adquisición de Ventana Micro Systems por Qualcomm. Reuters Breakingviews en The Daily Star (2026), AI's 2026 dark horse will be open-standard chips. University of Florida, Herbert Wertheim College of Engineering (2026), computación fotónica para IA. IBM Think (2025), Computing with light offers two paths forward for AI.",
+          reflexion: [
+            "Escribir el ensayo me obligó a tomar postura en lugar de solo enumerar tecnologías. Al revisar los procesadores de 2026 encontré que todos prometen más potencia para inteligencia artificial, pero que el software todavía no la aprovecha, y decidí construir el ensayo alrededor de esa contradicción.",
+            "También me ayudó a conectar la teoría de la sesión con el mercado real. Los conceptos de CPU, registros y jerarquía de memoria aparecen en cada ficha técnica que revisé, solo que ahora repartidos entre varios bloques dentro del mismo chip."
+          ] },
+        { id: "LAB-03-A2", tipo: "Tabla comparativa", vista: "cpu", creado: "20/11/2026", publicado: "20/11/2026",
+          titulo: "Identificación de la CPU en tres equipos",
+          consigna: "Ubicar al menos tres computadores diferentes, identificar el procesador a nivel de software, investigar sus características técnicas y su tipo de zócalo, y presentar una tabla comparativa con recomendaciones de uso y cuidado y una fotografía del autor con cada equipo.",
+          // Completar con los datos reales de cada equipo. La foto va como data URI.
+          equipos: [
+            { equipo: "Equipo 1", ubicacion: "PC de escritorio de mi casa", marca: "Intel", modelo: "Pentium Dual-Core E5300", generacion: "Wolfdale (familia Core 2)", nucleos: "2 núcleos / 2 hilos", frecuencia: "2,60 GHz (13 × 200 MHz), sin turbo; FSB 800 MHz", cache: "L1 2 × 32 KB datos + 2 × 32 KB instrucciones; L2 2 MB; sin L3", zocalo: "LGA 775 (Socket T)", litografia: "45 nm", tdp: "65 W",
+              recomendacion: "Equipo de muchos años: rinde para ofimática y navegación ligera, no para multitarea pesada. Windows 11 no admite este procesador, así que conviene Windows 10 o una distribución Linux ligera. Limpiar el disipador y cambiar la pasta térmica, que a esta edad suele estar seca.", foto: "" },
+            { equipo: "Equipo 2", ubicacion: "", marca: "", modelo: "", generacion: "", nucleos: "", frecuencia: "", cache: "", zocalo: "", litografia: "", tdp: "", recomendacion: "", foto: "" },
+            { equipo: "Equipo 3", ubicacion: "", marca: "", modelo: "", generacion: "", nucleos: "", frecuencia: "", cache: "", zocalo: "", litografia: "", tdp: "", recomendacion: "", foto: "" }
+          ],
+          reflexionPendiente: "Se escribe al terminar el levantamiento de los tres equipos.",
+          fuentes: "Fichas técnicas oficiales de cada fabricante (Intel ARK, AMD Product Specifications) y lectura del procesador con CPU-Z y msinfo32.",
+          reflexion: [] },
+        { id: "LAB-03-A3", tipo: "Tabla de herramientas", vista: "herramientas", creado: "20/11/2026", publicado: "20/11/2026",
+          titulo: "Herramientas de hardware y software en arquitectura del computador",
+          consigna: "Investigar las herramientas usadas en arquitectura del computador, tanto de hardware como de software, y elaborar una tabla con imagen, nombre y aplicación.",
+          herramientas: [
+            ["hw", "destornillador", "Juego de destornilladores de precisión", "Abrir gabinetes y laptops, y retirar tornillos de discos, placa base y disipadores. Las puntas Phillips y Torx son las más usadas en equipos de computación."],
+            ["hw", "pulsera", "Pulsera antiestática", "Descarga la electricidad estática del técnico a tierra mientras manipula memoria, procesador o placa base, para no dañar los componentes con una descarga."],
+            ["hw", "multimetro", "Multímetro digital", "Mide voltaje, continuidad y resistencia. Sirve para comprobar los voltajes de la fuente (+3,3 V, +5 V, +12 V), revisar cables y probar la pila CMOS."],
+            ["hw", "probador", "Probador de fuente de poder", "Se conecta a los cables de la fuente y muestra si cada línea entrega su voltaje dentro del rango, sin necesidad de montar la fuente en un equipo."],
+            ["hw", "post", "Tarjeta de diagnóstico POST", "Se inserta en una ranura PCIe y muestra el código del autodiagnóstico de arranque. Indica en qué etapa se detiene un equipo que enciende pero no da imagen."],
+            ["hw", "pasta", "Pasta térmica", "Rellena las microimperfecciones entre el procesador y el disipador para transferir mejor el calor. Se reemplaza al cambiar el disipador o cuando el equipo se sobrecalienta."],
+            ["hw", "aire", "Aire comprimido o sopladora", "Retira el polvo de ventiladores, disipadores y ranuras sin tocar los componentes. Es la herramienta básica del mantenimiento preventivo."],
+            ["sw", "chip", "CPU-Z", "Identifica el procesador (modelo, núcleos, frecuencias, caché, zócalo y litografía), la placa base y la memoria RAM instalada."],
+            ["sw", "sensores", "HWiNFO", "Inventario completo del hardware y lectura en tiempo real de temperaturas, voltajes, frecuencias y velocidad de ventiladores."],
+            ["sw", "ram", "MemTest86", "Arranca desde una memoria USB y prueba la RAM a fondo para detectar módulos defectuosos, una causa común de pantallas azules y reinicios."],
+            ["sw", "disco", "CrystalDiskInfo", "Lee los datos S.M.A.R.T. de discos duros y SSD, y muestra su estado de salud y temperatura para anticipar una falla."],
+            ["sw", "llama", "Prime95", "Somete al procesador a carga máxima para comprobar su estabilidad y la eficacia del sistema de enfriamiento."],
+            ["sw", "ventana", "Administrador de tareas y msinfo32", "Herramientas incluidas en Windows. Muestran el uso de CPU, memoria y disco por proceso, y el resumen del sistema con el modelo exacto del procesador."]
+          ],
+          fuentes: "Documentación oficial de CPU-Z (CPUID), HWiNFO, MemTest86 (PassMark), CrystalDiskInfo, Prime95 (GIMPS) y Microsoft (Información del sistema).",
+          reflexion: [
+            "Al separar las herramientas en hardware y software vi que se complementan: el multímetro o el probador confirman si llega energía, y programas como HWiNFO o CrystalDiskInfo muestran cómo se comportan los componentes una vez que el equipo arranca.",
+            "Varias de estas herramientas ya aparecen en la guía HW-01 de este manual. Las próximas guías de diagnóstico van a enlazar con esta tabla, para que quien las consulte sepa qué necesita antes de empezar."
+          ] }
+      ] },
+    { sesion: 2, estado: "pendiente" },
+    { sesion: 3, estado: "pendiente" },
+    { sesion: 4, estado: "pendiente" },
+    { sesion: 5, estado: "pendiente" }
+  ],
+  // Artículos teóricos. { id, sesion, titulo, resumen, cuerpo: [párrafos] }
+  conocimiento: [],
+  categorias: [
+    { id: "HW", nombre: "Hardware", desc: "Fuente de poder, placa base, memoria, almacenamiento y periféricos." },
+    { id: "SO", nombre: "Sistema operativo", desc: "Arranque, pantallas de error, rendimiento, controladores y actualizaciones." },
+    { id: "RED", nombre: "Red y conectividad", desc: "Cableado, Wi-Fi, direccionamiento IP y acceso a Internet." }
+  ],
+  guias: [
+    {
+      id: "HW-01", categoria: "HW", titulo: "El equipo no enciende", severidad: "alta", ejemplo: true, sesion: null,
+      nivel: "Nivel 1 y Nivel 2", tiempo: "20 a 40 minutos", version: "1.0", revisado: "13/11/2026",
+      seguridad: [
+        "Desconectar el cable de poder antes de abrir el gabinete.",
+        "No abrir la fuente de poder: sus capacitores conservan carga aunque esté desconectada.",
+        "Usar pulsera antiestática al manipular memoria y placa base."
+      ],
+      escalamiento: "Si el equipo sigue sin encender con una fuente de poder comprobada y la memoria reasentada, escalar a Nivel 3 por posible falla de placa base.",
+      sintoma: "Al presionar el botón de encendido no hay luces, no giran los ventiladores y no aparece imagen.",
+      causas: [
+        "Tomacorriente, regleta o cable de poder sin energía.",
+        "Interruptor de la fuente en posición O, o fuente de poder dañada.",
+        "Botón de encendido o conector del panel frontal desconectado.",
+        "Módulo de memoria RAM mal asentado.",
+        "Falla en la placa base."
+      ],
+      herramientas: ["Destornillador Phillips", "Probador de fuentes o multímetro", "Pulsera antiestática", "Fuente de poder de reemplazo"],
+      flujo: [
+        { q: "¿Hay energía en el tomacorriente?", no: "Probar con otro aparato y cambiar de toma o de regleta." },
+        { q: "¿El interruptor de la fuente está en I y el cable está firme?", no: "Colocar el interruptor en I y reconectar el cable de poder." },
+        { q: "¿Encienden luces o giran los ventiladores?", no: "Revisar el conector del panel frontal (PWR_SW) y probar con otra fuente de poder." },
+        { q: "¿Aparece imagen en el monitor?", no: "Reasentar la RAM, probar un módulo a la vez y revisar el cable de video." }
+      ],
+      fin: "Equipo operativo",
+      solucion: [
+        "Desconectar el equipo y descargar la electricidad estática antes de abrir el gabinete.",
+        "Seguir el diagrama de arriba hacia abajo y detenerse en la primera respuesta negativa.",
+        "Aplicar la acción indicada y volver a probar el encendido.",
+        "Si todas las respuestas son afirmativas y el problema continúa, escalar a diagnóstico de placa base."
+      ],
+      verificacion: ["El equipo enciende tres veces seguidas sin fallar.", "El sistema operativo carga hasta el escritorio."]
+    }
+  ],
+  casos: [
+    {
+      id: "CASO-000", titulo: "PC de escritorio no enciende después de un apagón", ejemplo: true, sesion: null,
+      equipo: "PC de escritorio genérica", guia: "HW-01", estado: "resuelto",
+      problema: "El equipo dejó de encender tras una falla eléctrica. Sin luces ni ventiladores.",
+      diagnostico: "El tomacorriente y el cable funcionaban. Con una fuente de reemplazo el equipo encendió con normalidad.",
+      solucion: "Se reemplazó la fuente de poder y se recomendó instalar un regulador de voltaje.",
+      leccion: "Después de un apagón, la fuente de poder es el primer componente a descartar."
+    }
+  ],
+  glosario: [
+    { t: "Álgebra booleana", d: "Sistema matemático de dos valores (verdadero/falso, 1/0) en el que se basan los circuitos digitales." },
+    { t: "ALU", d: "Unidad aritmético-lógica. Parte de la CPU que realiza las operaciones matemáticas y lógicas." },
+    { t: "Arquitectura del computador", d: "Conjunto de principios y reglas que rigen el funcionamiento de un computador." },
+    { t: "Bit", d: "Unidad mínima de información en la computación clásica. Vale 0 o 1." },
+    { t: "Bus de control", d: "Líneas que transportan las señales que coordinan a los componentes del computador." },
+    { t: "Bus de datos", d: "Líneas por las que se transfieren los datos entre la CPU, la memoria y los periféricos." },
+    { t: "CPU", d: "Unidad central de procesamiento. Está formada por la unidad de control, la ALU y los registros." },
+    { t: "Memoria caché", d: "Memoria muy rápida y pequeña que guarda los datos e instrucciones más usados para acelerar a la CPU." },
+    { t: "Memoria RAM", d: "Memoria de trabajo donde se cargan los programas y datos en ejecución. Se borra al apagar el equipo." },
+    { t: "Qubit", d: "Unidad de información en la computación cuántica. Puede estar en 0, en 1 o en una superposición de ambos." },
+    { t: "Troubleshooting", d: "Proceso ordenado para identificar la causa de una falla y resolverla." },
+    { t: "Unidad de control", d: "Parte de la CPU que interpreta las instrucciones y dirige al resto de los componentes." }
+  ]
+};
+
+/* ============================== MOTOR ============================== */
+const SECCIONES = [
+  { id: "portada", nombre: "Portada" },
+  { id: "perfil", nombre: "Autor" },
+  { id: "laboratorios", nombre: "Laboratorios", n: () => LABS().length },
+  { id: "inicio", nombre: "Resumen del manual" },
+  { id: "conocimiento", nombre: "Base de conocimiento", n: () => DATA.conocimiento.length },
+  { id: "troubleshooting", nombre: "Troubleshooting", n: () => DATA.guias.length },
+  { id: "bitacora", nombre: "Bitácora de casos", n: () => DATA.casos.length },
+  { id: "glosario", nombre: "Glosario", n: () => DATA.glosario.length },
+  { id: "control", nombre: "Control de cambios", n: () => DATA.cambios.length }
+];
+const LABS = () => DATA.sesiones.filter(l => l.n);
+const SESIONES = () => [1, 2, 3, 4, 5].map(n => {
+  const labs = LABS().filter(l => l.sesion === n);
+  const estado = !labs.length ? "pendiente" : labs.every(l => l.estado === "completada") ? "completada" : "en-curso";
+  return { n, labs, estado };
+});
+const ESTADO = { "pendiente": ["Pendiente", ""], "en-curso": ["En curso", "warn"], "completada": ["Completada", "ok"] };
+const SEV = { "baja": "ok", "media": "warn", "alta": "crit", "critica": "crit" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
+const slug = id => id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const ejemplo = e => e ? `<span class="pill info">Ejemplo de formato</span>` : "";
+let consulta = "";
+
+function cabecera(eyebrow, titulo, lead) {
+  return `<div class="head"><span class="eyebrow">${esc(eyebrow)}</span><h1>${esc(titulo)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}</div>`;
+}
+
+const VISTAS = {
+  portada() {
+    const I = DATA.institucion, P = DATA.perfil;
+    return `<section class="hero" aria-label="Portada">
+      <div class="hero-txt">
+        <span class="eyebrow">${esc(I.siglas)} · ${esc(I.carrera)}</span>
+        <h1>Portafolio Digital</h1>
+        <p class="lead">Manual de soporte técnico y bitácora de casos para el diagnóstico y la solución de fallas en el computador y su sistema operativo.</p>
+        <div class="hero-meta">
+          <div><span>Unidad curricular</span><b>${esc(I.uc)}</b></div>
+          <div><span>Trayecto</span><b>${esc(I.trayecto)} · ${esc(I.periodo)}</b></div>
+          <div><span>Autor</span><b>${esc(P.nombre)}</b></div>
+          <div><span>Versión</span><b>${esc(DATA.documento.version)} · ${esc(DATA.documento.actualizado)}</b></div>
+        </div>
+        <div class="btns"><a class="btn primary" href="#laboratorios">Ver laboratorios</a><a class="btn" href="#perfil">Conocer al autor</a></div>
+      </div>
+      <div class="hero-art">${placa()}</div>
+    </section>
+    <div class="card"><span class="label">Institución</span><div class="inst"><h3>${esc(I.nombre)} (${esc(I.siglas)})</h3><span class="mono">${esc(I.carrera.toUpperCase())}</span></div></div>
+    <h2>Contenido</h2>
+    <div class="grid">
+      <a class="card" href="#perfil"><span class="code">AUTOR</span><h3>Presentación</h3><p>Quién elaboró este portafolio y su perfil profesional.</p></a>
+      <a class="card" href="#laboratorios"><span class="code">LABORATORIOS</span><h3>Actividades por sesión</h3><p>Desarrollo de cada laboratorio con su fecha y su reflexión de aprendizaje.</p></a>
+      <a class="card" href="#inicio"><span class="code">MANUAL</span><h3>Resumen del manual</h3><p>Propósito, metodología de diagnóstico, severidades y niveles de soporte.</p></a>
+      <a class="card" href="#troubleshooting"><span class="code">TROUBLESHOOTING</span><h3>Guías de diagnóstico</h3><p>Síntoma, diagrama de flujo, solución y verificación de cada falla.</p></a>
+    </div>`;
+  },
+
+  inicio() {
+    const SES = SESIONES(), hechas = SES.filter(s => s.estado === "completada").length, R = DATA.resumen;
+    return cabecera("Manual de procedimientos y bitácora de casos", "Portafolio de Soporte Técnico",
+      "Base de conocimiento para el diagnóstico y la solución de fallas en equipos de computación y su sistema operativo.") +
+    `<div class="kpis">
+      <div><b>${DATA.guias.length}</b><span>Guías de diagnóstico</span></div>
+      <div><b>${DATA.casos.length}</b><span>Casos documentados</span></div>
+      <div><b>${DATA.conocimiento.length}</b><span>Artículos técnicos</span></div>
+      <div><b>${DATA.glosario.length}</b><span>Términos en el glosario</span></div>
+    </div>
+    <h2>Resumen ejecutivo</h2>
+    <div class="trio">
+      <div class="card"><span class="label">Propósito</span><p>${esc(R.proposito)}</p></div>
+      <div class="card"><span class="label">Alcance</span><p>${esc(R.alcance)}</p></div>
+      <div class="card"><span class="label">Audiencia</span><p>${esc(R.audiencia)}</p></div>
+    </div>
+    <h2>Metodología de diagnóstico</h2>
+    <p class="lead" style="font-size:1rem">Todas las guías siguen estos seis pasos, en este orden.</p>
+    <ol class="method">${DATA.metodologia.map(m => `<li><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></li>`).join("")}</ol>
+    <h2>Matriz de severidad</h2>
+    <div class="card tablewrap"><table><thead><tr><th>Severidad</th><th>Criterio</th><th>Acción</th></tr></thead><tbody>${DATA.severidades.map(x =>
+      `<tr><td><span class="pill ${x.cls}">${esc(x.nivel)}</span></td><td>${esc(x.criterio)}</td><td>${esc(x.accion)}</td></tr>`).join("")}</tbody></table></div>
+    <h2>Niveles de soporte</h2>
+    <div class="trio">${DATA.niveles.map(x => `<div class="card"><span class="code">${esc(x.n.toUpperCase())}</span><p>${esc(x.d)}</p></div>`).join("")}</div>
+    <h2>Estructura del manual</h2>
+    <div class="grid">
+      <a class="card" href="#troubleshooting"><span class="code">TROUBLESHOOTING</span><h3>Guías de diagnóstico</h3><p>Síntoma, diagrama de flujo, solución paso a paso y verificación.</p></a>
+      <a class="card" href="#bitacora"><span class="code">BITÁCORA</span><h3>Casos resueltos</h3><p>Diagnóstico, solución aplicada y guía utilizada en cada caso.</p></a>
+      <a class="card" href="#conocimiento"><span class="code">CONOCIMIENTO</span><h3>Artículos técnicos</h3><p>Fundamentos que explican por qué ocurre cada falla.</p></a>
+      <a class="card" href="#glosario"><span class="code">GLOSARIO</span><h3>Términos técnicos</h3><p>Definiciones breves, en orden alfabético.</p></a>
+    </div>
+    <h2>Estado del proyecto</h2>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3>Avance por sesión</h3><span class="mono">${hechas} de ${SES.length} sesiones completadas</span></div>
+      <div class="progress" role="img" aria-label="${hechas} de ${SES.length} sesiones completadas">${SES.map(s => `<div class="${s.estado === "completada" ? "done" : s.estado === "en-curso" ? "doing" : ""}"></div>`).join("")}</div>
+      <a href="#laboratorios">Ver los laboratorios</a>
+    </div>
+    <h2>Responsable del documento</h2>
+    <div class="card"><h3>${esc(DATA.perfil.nombre)}</h3><p>${esc(DATA.perfil.rol)}</p><p>${esc(DATA.perfil.institucion)}</p><a href="#perfil">Ver perfil profesional</a></div>`;
+  },
+
+  laboratorios(id) {
+    const ses = LABS().find(s => `lab-0${s.n}` === id && s.actividades);
+    if (ses) {
+      return `<button class="back" data-go="laboratorios">Volver a los laboratorios</button>` +
+        cabecera(`LAB-0${ses.n} · Sesión didáctica ${ses.sesion}`, `Laboratorio ${ses.n}: ${ses.titulo}`, ses.resumen) +
+        `<div class="toc">${ses.actividades.map(a => `<button data-scroll="${slug(a.id)}">${esc(a.tipo)}: ${esc(a.titulo)}</button>`).join("")}</div>` +
+        ses.actividades.map(a => `<article class="sheet" id="${slug(a.id)}">
+          <div class="act-head">
+            <div class="row"><span class="code">${esc(a.id)}</span><span class="pill info">${esc(a.tipo)}</span></div>
+            <h2>${esc(a.titulo)}</h2>
+            <p class="lead" style="font-size:1rem">${esc(a.consigna)}</p>
+            <div class="row"><span class="mono">Creado: ${esc(a.creado)}</span><span class="mono">Publicado: ${esc(a.publicado)}</span></div>
+          </div>
+          ${ACTIVIDADES[a.vista](a)}
+          <p class="src">Fuentes: ${esc(a.fuentes)}</p>
+          <section class="refl"><span class="label">Reflexión de aprendizaje individual</span>${a.reflexion.length ? a.reflexion.map(p => `<p>${esc(p)}</p>`).join("") : `<p>${esc(a.reflexionPendiente || "Pendiente de redactar.")}</p>`}</section>
+        </article>`).join("");
+    }
+    const tarjeta = l => {
+      const [txt, cls] = ESTADO[l.estado], n = l.actividades.length;
+      return `<a class="card" href="#laboratorios-lab-0${l.n}"><div class="row" style="justify-content:space-between"><span class="code">LAB-0${l.n}</span><span class="pill ${cls}">${txt}</span></div>
+        <h3>${esc(l.titulo)}</h3><p>${esc(l.resumen)}</p><span class="mono">${n} ${n === 1 ? "actividad" : "actividades"}</span></a>`;
+    };
+    return cabecera("Evaluaciones por sesión", "Laboratorios", "Cada sesión didáctica aporta sus laboratorios. Sus actividades amplían este manual.") +
+      SESIONES().map(se => `<h2>Sesión didáctica ${se.n}</h2>` + (se.labs.length
+        ? `<div class="grid">${se.labs.map(tarjeta).join("")}</div>`
+        : `<div class="empty">Laboratorios de esta sesión todavía no publicados.</div>`)).join("");
+  },
+
+  conocimiento(id) {
+    const art = DATA.conocimiento.find(a => slug(a.id) === id);
+    if (art) return `<button class="back" data-go="conocimiento">Volver a la base de conocimiento</button>` + cabecera(`${art.id} · Sesión ${art.sesion}`, art.titulo, art.resumen) +
+      `<div class="sheet">${art.cuerpo.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+    return cabecera("Fundamentos teóricos", "Base de conocimiento", "La teoría que respalda cada diagnóstico, organizada por sesión.") +
+      (DATA.conocimiento.length
+        ? `<div class="grid">${DATA.conocimiento.map(a => `<a class="card" href="#conocimiento-${slug(a.id)}"><span class="code">${esc(a.id)} · SESIÓN ${a.sesion}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.resumen)}</p></a>`).join("")}</div>`
+        : `<div class="empty">Todavía no hay artículos. Los primeros se publican con el laboratorio de la Sesión 1.</div>`);
+  },
+
+  troubleshooting(id) {
+    const g = DATA.guias.find(x => slug(x.id) === id);
+    if (g) {
+      const cat = DATA.categorias.find(c => c.id === g.categoria);
+      const casos = DATA.casos.filter(c => c.guia === g.id);
+      return `<button class="back" data-go="troubleshooting">Volver a las guías</button>` + cabecera(`${g.id} · ${cat.nombre}`, g.titulo) +
+      `<div class="row"><span class="pill ${SEV[g.severidad]}">Severidad ${esc(g.severidad)}</span>${ejemplo(g.ejemplo)}</div>
+      <div class="meta">
+        <div><span class="label">Código</span><b>${esc(g.id)}</b></div>
+        <div><span class="label">Categoría</span><b>${esc(cat.nombre)}</b></div>
+        <div><span class="label">Nivel de soporte</span><b>${esc(g.nivel)}</b></div>
+        <div><span class="label">Tiempo estimado</span><b>${esc(g.tiempo)}</b></div>
+        <div><span class="label">Versión</span><b>${esc(g.version)}</b></div>
+        <div><span class="label">Última revisión</span><b>${esc(g.revisado)}</b></div>
+      </div>
+      <div class="sheet">
+        <section><span class="label">Síntoma</span><p>${esc(g.sintoma)}</p></section>
+        <section class="note"><span class="label">Precauciones de seguridad</span><ul>${li(g.seguridad)}</ul></section>
+        <section><span class="label">Causas probables</span><ul>${li(g.causas)}</ul></section>
+        <section><span class="label">Herramientas</span><ul>${li(g.herramientas)}</ul></section>
+        <section><span class="label">Diagrama de flujo de diagnóstico</span>
+          <div class="flow">${g.flujo.map(s => `<div class="step"><div class="q">${esc(s.q)}</div><div class="no">NO</div><div class="act">${esc(s.no)}</div></div><div class="yes">SÍ</div>`).join("")}<div class="end">${esc(g.fin)}</div></div>
+        </section>
+        <section><span class="label">Solución paso a paso</span><ol>${li(g.solucion)}</ol></section>
+        <section><span class="label">Verificación</span><ul>${li(g.verificacion)}</ul></section>
+        <section><span class="label">Escalamiento</span><p>${esc(g.escalamiento)}</p></section>
+        ${casos.length ? `<section><span class="label">Casos relacionados</span><div class="row">${casos.map(c => `<a href="#bitacora-${slug(c.id)}">${esc(c.id)} · ${esc(c.titulo)}</a>`).join("")}</div></section>` : ""}
+      </div>`;
+    }
+    return cabecera("Resolución de problemas", "Troubleshooting", "Elige la categoría donde se presenta la falla y sigue la guía.") +
+      DATA.categorias.map(c => {
+        const gs = DATA.guias.filter(x => x.categoria === c.id);
+        return `<h2>${esc(c.nombre)}</h2><p class="lead" style="font-size:1rem">${esc(c.desc)}</p>` +
+          (gs.length ? `<div class="grid">${gs.map(tarjetaGuia).join("")}</div>` : `<div class="empty">Sin guías todavía en esta categoría.</div>`);
+      }).join("");
+  },
+
+  bitacora(id) {
+    const c = DATA.casos.find(x => slug(x.id) === id);
+    if (c) return `<button class="back" data-go="bitacora">Volver a la bitácora</button>` + cabecera(c.id, c.titulo) +
+      `<div class="row"><span class="pill ok">${esc(c.estado)}</span>${ejemplo(c.ejemplo)}</div>
+      <div class="sheet">
+        <section><span class="label">Equipo</span><p>${esc(c.equipo)}</p></section>
+        <section><span class="label">Problema reportado</span><p>${esc(c.problema)}</p></section>
+        <section><span class="label">Diagnóstico</span><p>${esc(c.diagnostico)}</p></section>
+        <section><span class="label">Solución aplicada</span><p>${esc(c.solucion)}</p></section>
+        <section><span class="label">Lección aprendida</span><p>${esc(c.leccion)}</p></section>
+        <section><span class="label">Guía utilizada</span><p><a href="#troubleshooting-${slug(c.guia)}">${esc(c.guia)}</a></p></section>
+      </div>`;
+    return cabecera("Casos resueltos", "Bitácora de casos", "Registro de cada falla atendida, con su diagnóstico y la solución aplicada.") +
+      `<div class="card tablewrap"><table><thead><tr><th>Código</th><th>Caso</th><th>Guía</th><th>Estado</th></tr></thead><tbody>${DATA.casos.map(c =>
+        `<tr><td class="code">${esc(c.id)}</td><td><a href="#bitacora-${slug(c.id)}">${esc(c.titulo)}</a> ${ejemplo(c.ejemplo)}</td><td><a href="#troubleshooting-${slug(c.guia)}">${esc(c.guia)}</a></td><td><span class="pill ok">${esc(c.estado)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  perfil() {
+    const P = DATA.perfil;
+    const foto = P.foto ? `<div class="photo"><img src="${esc(P.foto)}" alt="Fotografía de ${esc(P.nombre)}"></div>`
+                        : `<div class="photo empty">Fotografía del autor pendiente</div>`;
+    return cabecera("Autor del portafolio", P.nombre, P.rol) +
+      `<div class="sheet">
+        <div class="author">${foto}
+          <div class="col" style="gap:12px">
+            <span class="label">Presentación</span>
+            <p>${esc(P.presentacion)}</p>
+            <div class="row"><span class="pill info">${esc(P.ubicacion)}</span><a href="${esc(P.github)}">${esc(P.github.replace("https://", ""))}</a></div>
+          </div>
+        </div>
+        <section><span class="label">Experiencia</span>${P.experiencia.map(e => `<div><div class="row" style="justify-content:space-between"><h3>${esc(e.cargo)} · ${esc(e.lugar)}</h3><span class="mono">${esc(e.periodo)}</span></div>${e.d ? `<p>${esc(e.d)}</p>` : ""}</div>`).join("")}</section>
+        <section><span class="label">Formación</span>${P.formacion.map(f => `<div class="row" style="justify-content:space-between"><h3>${esc(f.t)} · ${esc(f.lugar)}</h3><span class="mono">${esc(f.periodo)}</span></div>`).join("")}</section>
+        <section><span class="label">Áreas de trabajo</span><div class="row">${P.areas.map(a => `<span class="pill">${esc(a)}</span>`).join("")}</div></section>
+        <section><span class="label">Idiomas</span><ul>${li(P.idiomas)}</ul></section>
+      </div>`;
+  },
+
+  control() {
+    const D = DATA.documento;
+    return cabecera("Historial del documento", "Control de cambios", "Registro de las versiones publicadas de este manual.") +
+      `<div class="meta">
+        <div><span class="label">Código</span><b>${esc(D.codigo)}</b></div>
+        <div><span class="label">Versión vigente</span><b>${esc(D.version)}</b></div>
+        <div><span class="label">Estado</span><b>${esc(D.estado)}</b></div>
+        <div><span class="label">Responsable</span><b>${esc(DATA.perfil.nombre)}</b></div>
+      </div>
+      <div class="card tablewrap"><table><thead><tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr></thead><tbody>${DATA.cambios.map(c =>
+        `<tr><td class="code">${esc(c.v)}</td><td>${esc(c.fecha)}</td><td>${esc(c.d)}</td></tr>`).join("")}</tbody></table></div>`;
+  },
+
+  glosario() {
+    const ts = [...DATA.glosario].sort((a, b) => a.t.localeCompare(b.t, "es"));
+    return cabecera("Términos técnicos", "Glosario", "Definiciones breves de los términos usados en el manual.") +
+      `<dl>${ts.map(x => `<div><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl>`;
+  }
+};
+
+const CAMPOS_CPU = [["marca", "Marca"], ["modelo", "Modelo"], ["generacion", "Generación / arquitectura"], ["nucleos", "Núcleos / hilos"], ["frecuencia", "Frecuencia base / turbo"], ["cache", "Caché"], ["zocalo", "Zócalo"], ["litografia", "Litografía"], ["tdp", "TDP"]];
+
+const ICONOS = {
+  destornillador: '<rect x="18" y="4" width="12" height="18" rx="3"/><path d="M24 22v16M21 38h6l-3 6z"/>',
+  pulsera: '<ellipse cx="16" cy="20" rx="10" ry="12"/><path d="M26 20c8 0 8 14 16 14"/><rect x="38" y="32" width="8" height="8" rx="2"/>',
+  multimetro: '<rect x="10" y="4" width="28" height="40" rx="4"/><rect x="15" y="9" width="18" height="10" rx="1"/><circle cx="24" cy="31" r="6"/><path d="M24 31l3-4"/>',
+  probador: '<rect x="6" y="12" width="36" height="24" rx="3"/><path d="M12 36v6M18 36v6M24 36v6M30 36v6M36 36v6"/><circle cx="14" cy="22" r="2"/><circle cx="22" cy="22" r="2"/><circle cx="30" cy="22" r="2"/>',
+  post: '<rect x="6" y="8" width="36" height="26" rx="2"/><rect x="14" y="14" width="20" height="12" rx="1"/><path d="M18 17v6M22 17v6M26 17v6M30 17v6M10 34v6M16 34v6M22 34v6M28 34v6M34 34v6"/>',
+  pasta: '<path d="M8 40l8-8M14 30l14-14 6 6-14 14z"/><path d="M30 14l4-4 6 6-4 4"/>',
+  aire: '<rect x="12" y="16" width="16" height="28" rx="3"/><path d="M16 16v-6h8v6M24 10h10"/><path d="M38 8c3 2 3 6 0 8M42 6c4 3 4 9 0 12"/>',
+  chip: '<rect x="12" y="12" width="24" height="24" rx="3"/><rect x="18" y="18" width="12" height="12"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>',
+  sensores: '<rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 16h36M12 24h10M12 31h10"/><path d="M28 34v-8M33 34v-12M38 34v-5"/>',
+  ram: '<rect x="4" y="14" width="40" height="16" rx="2"/><rect x="9" y="18" width="6" height="8"/><rect x="18" y="18" width="6" height="8"/><rect x="27" y="18" width="6" height="8"/><path d="M8 30v6M14 30v6M20 30v6M28 30v6M34 30v6M40 30v6"/>',
+  disco: '<rect x="8" y="6" width="32" height="36" rx="3"/><circle cx="24" cy="20" r="9"/><circle cx="24" cy="20" r="2"/><path d="M14 36h8"/>',
+  llama: '<path d="M24 44c-9 0-14-6-14-13 0-8 8-12 8-20 6 4 6 9 6 12 2-2 4-5 4-8 6 5 10 10 10 16 0 7-5 13-14 13z"/>',
+  ventana: '<rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 15h36"/><path d="M11 33l7-8 6 5 6-9 7 6"/>'
+};
+const icono = n => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONOS[n]}</svg></span>`;
+
+const ACTIVIDADES = {
+  cuestionario(a) {
+    return `<ol class="shor-steps">${a.preguntas.map(([q, r, e], i) => `<li><span class="dot c" aria-hidden="true">${i + 1}</span><div class="col" style="gap:6px"><p>${esc(q)}</p><div class="row"><span class="label">Respuesta</span><span class="pill ok">${esc(r)}</span></div><p class="src">${esc(e)}</p></div></li>`).join("")}</ol>`;
+  },
+  ensayo(a) {
+    const palabras = a.ensayo.join(" ").split(/\s+/).length;
+    return `<div class="essay"><h3>${esc(a.ensayoTitulo)}</h3>${a.ensayo.map(p => `<p>${esc(p)}</p>`).join("")}<span class="mono">${palabras} palabras · una cuartilla</span></div>`;
+  },
+  cpu(a) {
+    const v = x => x ? esc(x) : "Pendiente";
+    const cls = x => x ? "" : ' class="pend"';
+    return `<section><span class="label">Procedimiento para identificar el procesador por software</span>
+        <ol>
+          <li>En Windows, abrir <span class="cmd">msinfo32</span> (Información del sistema) y anotar el campo «Procesador».</li>
+          <li>Instalar y abrir CPU-Z. En la pestaña «CPU» se leen el nombre, la arquitectura (Code Name), la litografía (Technology), el zócalo (Package), los núcleos e hilos, las frecuencias y la caché.</li>
+          <li>En Linux, ejecutar <span class="cmd">lscpu</span> y, para el zócalo, <span class="cmd">sudo dmidecode -t processor</span> (campo «Socket Designation» o «Upgrade»).</li>
+          <li>Buscar el modelo exacto en la ficha oficial del fabricante (Intel ARK o AMD) para confirmar generación, TDP y zócalo.</li>
+          <li>Tomar la fotografía con el equipo y registrar todo en la tabla.</li>
+        </ol>
+      </section>
+      <section><span class="label">Tabla comparativa</span>
+        <div class="tablewrap"><table class="cpu-table"><thead><tr><th>Característica</th>${a.equipos.map(e => `<th>${esc(e.equipo)}</th>`).join("")}</tr></thead><tbody>
+          <tr><td>Fotografía</td>${a.equipos.map(e => `<td>${e.foto ? `<img src="${esc(e.foto)}" alt="El autor con el ${esc(e.equipo)}" style="width:120px;border-radius:6px">` : `<div class="ph-mini">Foto pendiente</div>`}</td>`).join("")}</tr>
+          <tr><td>Ubicación</td>${a.equipos.map(e => `<td${cls(e.ubicacion)}>${v(e.ubicacion)}</td>`).join("")}</tr>
+          ${CAMPOS_CPU.map(([k, t]) => `<tr><td>${t}</td>${a.equipos.map(e => `<td${cls(e[k])}>${v(e[k])}</td>`).join("")}</tr>`).join("")}
+          <tr><td>Recomendación de uso y cuidado</td>${a.equipos.map(e => `<td${cls(e.recomendacion)} style="white-space:normal;min-width:200px">${v(e.recomendacion)}</td>`).join("")}</tr>
+        </tbody></table></div>
+      </section>
+      <section><span class="label">Recomendaciones generales de uso y cuidado del procesador</span>
+        <ul>
+          <li>Limpiar el polvo del disipador y los ventiladores cada tres a seis meses, más seguido en ambientes con polvo.</li>
+          <li>Cambiar la pasta térmica cada dos o tres años, o antes si la temperatura en reposo sube sin motivo.</li>
+          <li>Vigilar la temperatura con HWiNFO o HWMonitor: bajo carga sostenida no debería acercarse al límite que indica el fabricante.</li>
+          <li>Usar regulador de voltaje o UPS. Las fluctuaciones eléctricas dañan primero la fuente de poder, pero pueden afectar a la placa y al procesador.</li>
+          <li>No tapar las rejillas de ventilación. En laptops, no usarlas sobre camas o cojines.</li>
+        </ul>
+      </section>`;
+  },
+  herramientas(a) {
+    const fila = ([, ic, n, d]) => `<tr><td style="width:84px">${icono(ic)}</td><td class="tool-name">${esc(n)}</td><td>${esc(d)}</td></tr>`;
+    const tabla = (tipo, titulo) => `<section><span class="label">${titulo}</span><div class="tablewrap"><table class="tools"><thead><tr><th>Imagen</th><th>Nombre</th><th>Aplicación</th></tr></thead><tbody>${a.herramientas.filter(h => h[0] === tipo).map(fila).join("")}</tbody></table></div></section>`;
+    return tabla("hw", "Herramientas de hardware") + tabla("sw", "Herramientas de software") +
+      `<p class="src">Las imágenes son íconos ilustrativos diseñados para este manual, no logotipos de los fabricantes.</p>`;
+  },
+  organizador(a) {
+    return `<div class="tablewrap"><div class="cmp" role="table" aria-label="Comparación entre computadora clásica y computador cuántico">
+      <div class="hd c" role="columnheader">Computadora clásica<small>Bit: vale 0 o 1</small></div>
+      <div class="k blank" aria-hidden="true"></div>
+      <div class="hd q" role="columnheader">Computador cuántico<small>Qubit: 0, 1 o ambos a la vez</small></div>
+      ${a.filas.map(([k, c, q]) => `<div class="c" role="cell"><ul>${li(c)}</ul></div><div class="k" role="rowheader">${esc(k)}</div><div class="q" role="cell"><ul>${li(q)}</ul></div>`).join("")}
+    </div></div>
+    <div class="concl"><span class="label">Conclusión</span><p>${esc(a.conclusion)}</p></div>`;
+  },
+  shor() {
+    const pasos = [
+      ["c", "Elegir un número al azar", "Se toma un número a menor que N que no comparta divisores con N. Se comprueba con el máximo común divisor."],
+      ["q", "Superposición de todos los exponentes", "Los qubits se ponen en superposición y el circuito calcula aˣ mod N para todos los valores de x a la vez."],
+      ["q", "Transformada cuántica de Fourier", "La interferencia resalta el patrón que se repite: el período r, cada cuántos pasos aˣ mod N vuelve a valer 1."],
+      ["q", "Medir los qubits", "La medición entrega un valor del que se deduce r. Si no sirve, el circuito se ejecuta otra vez."],
+      ["c", "Calcular los factores", "Si r es par, los factores salen de mcd(a^(r/2) − 1, N) y mcd(a^(r/2) + 1, N). Si no, se repite con otro a."]
+    ];
+    const mods = [[1, 7], [2, 4], [3, 13], [4, 1]];
+    return `<div class="grid">
+        <div class="card"><h3>¿Qué es?</h3><p>Algoritmo propuesto por el matemático Peter Shor en 1994. Encuentra los factores primos de un número entero en tiempo polinómico, algo que ningún algoritmo clásico conocido logra.</p></div>
+        <div class="card"><h3>El problema</h3><p>Multiplicar dos primos es fácil; el camino inverso no. Factorizar un número de 617 dígitos (RSA-2048) le tomaría a un supercomputador clásico mucho más que la edad del universo.</p></div>
+      </div>
+      <section><div class="row" style="justify-content:space-between"><h3>¿Cómo funciona?</h3><div class="legend"><span style="background:#1D4ED8">Paso clásico</span><span style="background:#B45309">Paso cuántico</span></div></div>
+        <p>La idea central es convertir la factorización de N en la búsqueda del período de una función. Esa búsqueda es la única parte que necesita el computador cuántico.</p>
+        <ol class="shor-steps">${pasos.map(([t, h, d], i) => `<li><span class="dot ${t}" aria-label="Paso ${i + 1}, ${t === "q" ? "cuántico" : "clásico"}">${i + 1}</span><div><h3>${h}</h3><p>${d}</p></div></li>`).join("")}</ol>
+      </section>
+      <div class="example">
+        <h3>Ejemplo: factorizar N = 15 con a = 7</h3>
+        <div class="mods">${mods.map(([e, v]) => `<div class="${v === 1 ? "hit" : ""}"><small>7<sup>${e}</sup> mod 15</small><b>${v}</b></div>`).join("")}</div>
+        <p style="color:#E5E7EB">El resultado vuelve a 1 en el cuarto paso, así que el período es r = 4. Entonces 7² = 49, y se calcula mcd(48, 15) = 3 y mcd(50, 15) = 5.</p>
+        <span class="res">15 = 3 × 5</span>
+      </div>
+      <section><h3>Aplicación práctica</h3>
+        <div class="grid">
+          <div class="card"><h3>Romper RSA</h3><p>La seguridad de RSA depende de que factorizar sea difícil. Con Shor, la clave privada se deduce de la pública.</p></div>
+          <div class="card"><h3>Qué protege RSA hoy</h3><p>Banca en línea, sitios con HTTPS, firmas digitales, correo y certificados.</p></div>
+          <div class="card"><h3>La respuesta</h3><p>Criptografía poscuántica: el NIST publicó en 2024 los primeros estándares resistentes, como ML-KEM.</p></div>
+        </div>
+      </section>
+      <section><h3>¿Ya es una amenaza real?</h3>
+        <p>Todavía no. En hardware cuántico real solo se han factorizado números pequeños como 15 y 21. Pero la cantidad de qubits que se estima necesaria para romper RSA-2048 baja cada año:</p>
+        <div class="kpis">
+          <div><span class="mono">2019 · Gidney y Ekerå</span><b>20 millones</b><span>de qubits con ruido</span></div>
+          <div><span class="mono">2025 · Google Quantum AI</span><b>~1 millón</b><span>de qubits</span></div>
+          <div><span class="mono">2026 · Alice &amp; Bob (preprint)</span><b>~23.000</b><span>qubits tipo «gato»</span></div>
+        </div>
+      </section>`;
+  }
+};
+
+// Ilustración de la portada: un procesador con pistas de circuito. Se genera aquí para no depender de imágenes externas.
+function placa() {
+  const W = 480, H = 440, cx = 240, cy = 220, half = 70, c = "#5CC3E3", t = "#2C6E86";
+  let svg = "";
+  for (let i = 0; i < 7; i++) {
+    const o = -54 + i * 18, bend = 26 + (i % 3) * 22;
+    const lado = [
+      [cx + o, cy - half, cx + o, cy - half - bend, cx + o + (i % 2 ? 40 : -40), cy - half - bend - 40, cx + o + (i % 2 ? 40 : -40), 18],
+      [cx + o, cy + half, cx + o, cy + half + bend, cx + o + (i % 2 ? -40 : 40), cy + half + bend + 40, cx + o + (i % 2 ? -40 : 40), H - 18],
+      [cx - half, cy + o, cx - half - bend, cy + o, cx - half - bend - 40, cy + o + (i % 2 ? 36 : -36), 18, cy + o + (i % 2 ? 36 : -36)],
+      [cx + half, cy + o, cx + half + bend, cy + o, cx + half + bend + 40, cy + o + (i % 2 ? -36 : 36), W - 18, cy + o + (i % 2 ? -36 : 36)]
+    ];
+    lado.forEach(([x1, y1, x2, y2, x3, y3, x4, y4], k) => {
+      const fin = k < 2 ? [x3, y4] : [x4, y3];
+      svg += `<polyline points="${x1},${y1} ${x2},${y2} ${x3},${y3} ${fin[0]},${fin[1]}" fill="none" stroke="${t}" stroke-width="2"/>`;
+      svg += `<circle cx="${fin[0]}" cy="${fin[1]}" r="4" fill="${i === 3 ? c : t}"/>`;
+    });
+  }
+  svg += `<rect x="${cx - half - 6}" y="${cy - half - 6}" width="${2 * half + 12}" height="${2 * half + 12}" rx="10" fill="#123A4A" stroke="${c}" stroke-width="2"/>`;
+  svg += `<rect x="${cx - half + 18}" y="${cy - half + 18}" width="${2 * half - 36}" height="${2 * half - 36}" rx="6" fill="#0A1F29" stroke="${t}" stroke-width="2"/>`;
+  svg += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${c}" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="600">CPU</text>`;
+  svg += `<text x="${cx}" y="${cy + 20}" text-anchor="middle" fill="#A9C1CC" font-family="IBM Plex Mono, monospace" font-size="11">ALU · UC · REG</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ilustración de un procesador con pistas de circuito">${svg}</svg>`;
+}
+
+function tarjetaGuia(g) {
+  return `<a class="card" href="#troubleshooting-${slug(g.id)}"><div class="row" style="justify-content:space-between"><span class="code">${esc(g.id)}</span><span class="pill ${SEV[g.severidad]}">${esc(g.severidad)}</span></div><h3>${esc(g.titulo)}</h3><p>${esc(g.sintoma)}</p>${ejemplo(g.ejemplo)}</a>`;
+}
+
+function resultados(q) {
+  const t = q.toLowerCase(), hay = (...xs) => xs.flat().join(" ").toLowerCase().includes(t), r = [];
+  DATA.guias.forEach(g => hay(g.id, g.titulo, g.sintoma, g.causas) && r.push(["Guía", g.id, g.titulo, `troubleshooting-${slug(g.id)}`]));
+  DATA.casos.forEach(c => hay(c.id, c.titulo, c.problema, c.diagnostico, c.solucion) && r.push(["Caso", c.id, c.titulo, `bitacora-${slug(c.id)}`]));
+  DATA.conocimiento.forEach(a => hay(a.id, a.titulo, a.resumen, a.cuerpo) && r.push(["Artículo", a.id, a.titulo, `conocimiento-${slug(a.id)}`]));
+  DATA.glosario.forEach(x => hay(x.t, x.d) && r.push(["Glosario", x.t, x.d, "glosario"]));
+  DATA.sesiones.forEach(se => (se.actividades || []).forEach(a => hay(a.id, a.titulo, a.consigna, a.ensayo || [], (a.herramientas || []).flat()) && r.push(["Laboratorio", a.id, a.titulo, `laboratorios-lab-0${se.n}`])));
+  return cabecera("Búsqueda", `Resultados para «${q}»`, `${r.length} ${r.length === 1 ? "coincidencia" : "coincidencias"}`) +
+    (r.length ? `<div class="grid">${r.map(([tipo, cod, txt, h]) => `<a class="card" href="#${h}"><span class="pill info">${tipo}</span><h3>${esc(cod)}</h3><p>${esc(txt)}</p></a>`).join("")}</div>`
+              : `<div class="empty">No se encontró nada. Prueba con otro síntoma o con el código de la guía, por ejemplo HW-01.</div>`);
+}
+
+function pintar() {
+  const h = (location.hash || "#portada").slice(1);
+  const sec = SECCIONES.find(s => h === s.id || h.startsWith(s.id + "-")) || SECCIONES[0];
+  const sub = h.length > sec.id.length ? h.slice(sec.id.length + 1) : "";
+  $("#nav").innerHTML = SECCIONES.map(s => `<a href="#${s.id}" ${s.id === sec.id && !consulta ? 'aria-current="page"' : ""}><span>${s.nombre}</span>${s.n ? `<span class="mono">${s.n()}</span>` : ""}</a>`).join("");
+  $("#vista").innerHTML = consulta ? resultados(consulta) : VISTAS[sec.id](sub);
+}
+
+$("#autor").textContent = DATA.perfil.nombre;
+$("#codigo").textContent = DATA.documento.codigo;
+$("#top").innerHTML = `<b>${esc(DATA.documento.codigo)}</b><span>Versión ${esc(DATA.documento.version)}</span><span>Actualizado ${esc(DATA.documento.actualizado)}</span><span>Responsable: ${esc(DATA.perfil.nombre)}</span><span class="state">${esc(DATA.documento.estado)}</span>`;
+$("#pie").innerHTML = `<span>${esc(DATA.perfil.rol)}</span><span>${esc(DATA.perfil.institucion)}</span>`;
+$("#buscar").addEventListener("input", e => { consulta = e.target.value.trim(); pintar(); });
+$("#vista").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (b) location.hash = b.dataset.go;
+  const d = e.target.closest("[data-scroll]"); if (d) document.getElementById(d.dataset.scroll)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+document.addEventListener("click", e => {
+  if (consulta && e.target.closest('a[href^="#"]')) setTimeout(() => { consulta = ""; $("#buscar").value = ""; pintar(); scrollTo(0, 0); }, 0);
+});
+addEventListener("hashchange", () => { consulta = ""; $("#buscar").value = ""; pintar(); scrollTo(0, 0); });
+pintar();
+</script>
+</body>
+</html>
