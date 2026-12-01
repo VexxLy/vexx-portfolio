@@ -233,7 +233,7 @@ dd{margin:4px 0 0;color:var(--muted);font-size:.95rem}
 const DATA = {
   documento: {
     codigo: "KB-ST-001",
-    version: "0.8",
+    version: "0.9",
     estado: "En desarrollo",
     actualizado: "30/11/2026"
   },
@@ -254,7 +254,6 @@ const DATA = {
     institucion: "TSU en Informática · Ingeniería en Informática (UNETI)",
     ubicacion: "Guatire, Miranda, Venezuela",
     github: "https://github.com/VexxLy",
-    resumen: "Desarrollador Full Stack con formación en informática y experiencia en automatización de reportes, documentación técnica y coordinación de equipos a nivel nacional. Este manual muestra mi forma de trabajar: procedimientos claros, diagnósticos ordenados y todo documentado.",
     experiencia: [
       { cargo: "Técnico", lugar: "CORPOELEC", periodo: "2022 – actualidad", d: "Elaboración de informes de gestión y reportes institucionales con alcance en los 24 estados. Automatización de reportes y formularios en Excel. Coordinación de entregas de datos con las gerencias estatales." },
       { cargo: "Desarrollador Full Stack", lugar: "Freelance", periodo: "2021 – actualidad", d: "Desarrollo de aplicaciones web de principio a fin para clientes independientes." },
@@ -269,7 +268,7 @@ const DATA = {
   },
   resumen: {
     proposito: "Estandarizar el diagnóstico y la solución de fallas en equipos de computación, para que cualquier técnico llegue al mismo resultado siguiendo el mismo procedimiento.",
-    alcance: "Hardware de equipos de escritorio y portátiles, sistema operativo y conectividad de red a nivel de usuario final.",
+    alcance: "Hardware de equipos de escritorio y portátiles, sistema operativo y conectividad de red del usuario final.",
     audiencia: "Técnicos de soporte de primer y segundo nivel, personal en formación y usuarios avanzados."
   },
   metodologia: [
@@ -292,6 +291,7 @@ const DATA = {
     { n: "Nivel 3", d: "Especialista o fabricante. Fallas de placa base, garantía y recuperación de datos." }
   ],
   cambios: [
+    { v: "0.9", fecha: "30/11/2026", d: "Revisión de redacción de todo el manual: se eliminan enumeraciones de relleno, calcos y títulos repetidos, y se actualizan textos que habían quedado desfasados." },
     { v: "0.8", fecha: "30/11/2026", d: "Fotografía del autor." },
     { v: "0.7", fecha: "30/11/2026", d: "Base de conocimiento con siete artículos (KB-01 a KB-07). Nuevas guías HW-02, HW-03, SO-01 y RED-01. Bitácora con tres casos reales del LAB-03 en lugar del caso de ejemplo. Glosario ampliado a 35 términos." },
     { v: "0.6", fecha: "30/11/2026", d: "Tabla de identificación de CPU completa (tres equipos) con fotografías, capturas de CPU-Z y reflexión. Sesión 1 completada." },
@@ -329,7 +329,7 @@ const DATA = {
           consigna: "Análisis comparativo de características, arquitectura, almacenamiento, dispositivos, programación, funcionamiento, modelos destacados, ventajas y desventajas, presentado en un organizador gráfico.",
           filas: [
           ["Características",
-            ["Procesa la información con bits que valen 0 o 1.", "Es determinista: la misma entrada siempre da el mismo resultado.", "Es una tecnología madura, estable y de uso general."],
+            ["Procesa la información con bits que valen 0 o 1.", "Es determinista: la misma entrada siempre da el mismo resultado.", "Es una tecnología madura y de uso general."],
             ["Procesa la información con qubits, que pueden estar en superposición de 0 y 1.", "Es probabilística: el resultado aparece al medir y el cálculo se repite varias veces.", "Usa superposición, entrelazamiento e interferencia."]],
           ["Arquitectura",
             ["Modelo de Von Neumann: CPU, memoria, entrada/salida y buses.", "Transistores de silicio que forman compuertas lógicas (AND, OR, NOT).", "Funciona a temperatura ambiente."],
@@ -350,8 +350,8 @@ const DATA = {
             ["Supercomputadores de exaescala: Frontier y El Capitan (EE. UU.).", "Procesadores Intel Core, AMD Ryzen y Apple Silicon.", "GPU para inteligencia artificial."],
             ["IBM Condor (1.121 qubits), Heron (156) y Nighthawk (120, presentado en 2025).", "Google Sycamore (53 qubits, 2019) y Willow (105 qubits, 2024).", "Otros enfoques: IonQ y Quantinuum (iones), Microsoft (qubits topológicos)."]],
           ["Ventajas",
-            ["Confiable, precisa y con muy pocos errores.", "Económica, portátil y fácil de programar.", "Sirve para casi cualquier tarea cotidiana."],
-            ["Acelera mucho ciertos problemas: factorización, búsqueda, optimización.", "Simula moléculas y materiales de forma natural (química, fármacos).", "Abre nuevas vías en criptografía y comunicación segura."]],
+            ["Sus errores de hardware son muy raros, así que los resultados son confiables.", "Es barata y fácil de programar, y existe en todos los tamaños, del teléfono al servidor.", "Sirve para casi cualquier tarea cotidiana."],
+            ["Acelera mucho ciertos problemas: factorización, búsqueda, optimización.", "Simula moléculas y materiales de forma natural (química, fármacos).", "Permite nuevas formas de criptografía y de comunicación segura."]],
           ["Desventajas",
             ["Ciertos problemas le tomarían miles o millones de años.", "La miniaturización de los transistores se acerca a su límite físico.", "Los grandes centros de datos consumen mucha energía."],
             ["Los qubits son frágiles: el ruido y la decoherencia producen errores.", "Es muy costosa y compleja de construir y mantener.", "Sigue siendo experimental y solo sirve para ciertos problemas."]]
@@ -431,7 +431,7 @@ const DATA = {
           fuentes: "Documentación oficial de CPU-Z (CPUID), HWiNFO, MemTest86 (PassMark), CrystalDiskInfo, Prime95 (GIMPS) y Microsoft (Información del sistema).",
           reflexion: [
             "Al separar las herramientas en hardware y software vi que se complementan: el multímetro o el probador confirman si llega energía, y programas como HWiNFO o CrystalDiskInfo muestran cómo se comportan los componentes una vez que el equipo arranca.",
-            "Varias de estas herramientas ya aparecen en la guía HW-01 de este manual. Las próximas guías de diagnóstico van a enlazar con esta tabla, para que quien las consulte sepa qué necesita antes de empezar."
+            "Después usé esta tabla para escribir las guías del manual. HWiNFO y Prime95 son la base de la guía HW-02 de sobrecalentamiento, y MemTest86 y CrystalDiskInfo, de la HW-03 de pantallas azules."
           ] }
       ] },
     { sesion: 2, estado: "pendiente" },
@@ -470,7 +470,7 @@ const DATA = {
           ]
         },
         {
-          "h": "Por qué importa en soporte"
+          "h": "Qué tiene que ver con el soporte"
         },
         "Datos e instrucciones viajan por el mismo camino, así que la CPU pasa buena parte del tiempo esperando a la memoria. A esto se le llama cuello de botella de Von Neumann, y es la razón de que existan la caché y la jerarquía de memoria (KB-03). Cuando un equipo está lento y el procesador casi no se usa, el problema suele estar en la memoria o en el disco."
       ],
@@ -545,7 +545,7 @@ const DATA = {
         },
         "En el LAB-03 se ve cuánto creció la caché: el Pentium E5300 tiene 2 MB de L2 y ninguna L3, mientras que el Core i5-12400F tiene 18 MB de L3 compartidos entre sus seis núcleos.",
         {
-          "h": "Por qué importa en soporte"
+          "h": "Fallas típicas según el nivel"
         },
         "Un módulo de RAM defectuoso produce fallas difíciles de reconocer: pantallas azules, reinicios y programas que se cierran sin aviso. La guía HW-03 explica cómo comprobarlo. Cuando la RAM se llena, Windows usa el disco como memoria virtual y el equipo se pone lento; eso se revisa en la guía SO-01."
       ],
@@ -623,7 +623,7 @@ const DATA = {
         },
         "En CPU-Z, pestaña «CPU» (el zócalo aparece en «Package»). En Windows también sirve msinfo32. Después se confirma en la ficha oficial del fabricante, como Intel ARK.",
         {
-          "h": "Por qué importa en soporte"
+          "h": "El zócalo y las mejoras"
         },
         "El zócalo pone el límite a cualquier mejora. Un LGA 775 como el del Equipo 1 no acepta procesadores modernos, así que actualizarlo implica cambiar placa, procesador y memoria. En una laptop con procesador BGA, la mejora posible está en la RAM o el almacenamiento."
       ],
@@ -912,7 +912,7 @@ const DATA = {
         "Reiniciar y medir de nuevo el tiempo de arranque."
       ],
       "verificacion": [
-        "El arranque y la apertura de programas mejoran de forma notable.",
+        "El arranque y la apertura de programas tardan menos que antes de la intervención.",
         "CPU, memoria y disco con uso moderado en reposo."
       ],
       "escalamiento": "Si el hardware está sano y el equipo sigue lento, evaluar si el procesador alcanza para el software actual (KB-05). Un equipo como el Pentium E5300 del LAB-03 rinde mejor con un sistema operativo ligero.",
@@ -1170,7 +1170,7 @@ const VISTAS = {
     <h2>Estructura del manual</h2>
     <div class="grid">
       <a class="card" href="#troubleshooting"><span class="code">TROUBLESHOOTING</span><h3>Guías de diagnóstico</h3><p>Síntoma, diagrama de flujo, solución paso a paso y verificación.</p></a>
-      <a class="card" href="#bitacora"><span class="code">BITÁCORA</span><h3>Casos resueltos</h3><p>Diagnóstico, solución aplicada y guía utilizada en cada caso.</p></a>
+      <a class="card" href="#bitacora"><span class="code">BITÁCORA</span><h3>Casos documentados</h3><p>Equipos evaluados o atendidos, con su diagnóstico, la recomendación y lo aprendido.</p></a>
       <a class="card" href="#conocimiento"><span class="code">CONOCIMIENTO</span><h3>Artículos técnicos</h3><p>Fundamentos que explican por qué ocurre cada falla.</p></a>
       <a class="card" href="#glosario"><span class="code">GLOSARIO</span><h3>Términos técnicos</h3><p>Definiciones breves, en orden alfabético.</p></a>
     </div>
