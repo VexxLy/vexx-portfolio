@@ -293,7 +293,7 @@ const DATA = {
     { n: "Nivel 3", d: "Especialista o fabricante. Fallas de placa base, garantía y recuperación de datos." }
   ],
   cambios: [
-    { v: "1.0", fecha: "05/12/2026", d: "Inicio de la Sesión 2 (Funcionamiento interno del computador): Laboratorio 4, cuestionario de memoria y lógica binaria. Glosario con tres términos nuevos." },
+    { v: "1.0", fecha: "05/12/2026", d: "Inicio de la Sesión 2 (Funcionamiento interno del computador): Laboratorio 4, cuestionario de memoria y lógica binaria, con las opciones del cuestionario. Glosario con tres términos nuevos." },
     { v: "0.9", fecha: "30/11/2026", d: "Revisión de redacción de todo el manual: se eliminan enumeraciones de relleno, calcos y títulos repetidos, y se actualizan textos que habían quedado desfasados." },
     { v: "0.8", fecha: "30/11/2026", d: "Fotografía del autor." },
     { v: "0.7", fecha: "30/11/2026", d: "Base de conocimiento con siete artículos (KB-01 a KB-07). Nuevas guías HW-02, HW-03, SO-01 y RED-01. Bitácora con tres casos reales del LAB-03 en lugar del caso de ejemplo. Glosario ampliado a 35 términos." },
@@ -444,9 +444,9 @@ const DATA = {
           titulo: "Memoria, módulos y compuertas lógicas",
           consigna: "Leer cada planteamiento y seleccionar la respuesta correcta.",
           preguntas: [
-            ["¿La memoria USB se considera un tipo de memoria en una computadora?", "Sí, memoria secundaria", "Es almacenamiento externo de tipo flash. No es volátil: conserva los datos sin energía, igual que un disco."],
-            ["Indica la cantidad de pines en un módulo de memoria DDR5.", "288 pines", "Es la cifra del módulo DIMM de escritorio. El SO-DIMM de laptop tiene 262."],
-            ["Indica la cantidad de pines en un módulo de memoria DDR4.", "288 pines", "Tiene los mismos pines que DDR5, pero la muesca está en otra posición para que no se puedan intercambiar. El SO-DIMM de laptop tiene 260."],
+            ["¿La memoria USB se considera un tipo de memoria en una computadora?", "Memoria virtual", "Windows puede usar una memoria USB como apoyo de la RAM con la función ReadyBoost, y por eso el cuestionario la ubica como memoria virtual. Físicamente es almacenamiento flash externo y no volátil."],
+            ["Indica la cantidad de pines en un módulo de memoria DDR5.", "288 pines (DIMM) y 262 pines (SO-DIMM)", "El DIMM es el módulo de escritorio y el SO-DIMM, más corto, el de laptop."],
+            ["Indica la cantidad de pines en un módulo de memoria DDR4.", "288 pines (DIMM) y 256 pines (SO-DIMM)", "Es la opción que da el cuestionario. Según la especificación JEDEC, el SO-DIMM DDR4 tiene 260 pines. El DIMM tiene los mismos 288 pines que DDR5, pero la muesca está en otra posición para que no se puedan intercambiar."],
             ["La siguiente operación binaria «1 + 0 = 1», ¿a cuál compuerta lógica se aplica?", "OR", "La suma lógica da 1 si al menos una de las entradas vale 1."],
             ["La siguiente operación binaria «1 · 0 = 0», ¿a cuál compuerta lógica se aplica?", "AND", "El producto lógico solo da 1 cuando las dos entradas valen 1."]
           ],
