@@ -233,10 +233,12 @@ dd{margin:4px 0 0;color:var(--muted);font-size:.95rem}
 const DATA = {
   documento: {
     codigo: "KB-ST-001",
-    version: "0.9",
+    version: "1.0",
     estado: "En desarrollo",
-    actualizado: "30/11/2026"
+    actualizado: "05/12/2026"
   },
+  // Sesiones que aún esperan laboratorios aunque los publicados estén completos.
+  sesionesAbiertas: [2],
   institucion: {
     nombre: "Universidad Nacional Experimental de la Informática",
     siglas: "UNETI",
@@ -291,6 +293,7 @@ const DATA = {
     { n: "Nivel 3", d: "Especialista o fabricante. Fallas de placa base, garantía y recuperación de datos." }
   ],
   cambios: [
+    { v: "1.0", fecha: "05/12/2026", d: "Inicio de la Sesión 2 (Funcionamiento interno del computador): Laboratorio 4, cuestionario de memoria y lógica binaria. Glosario con tres términos nuevos." },
     { v: "0.9", fecha: "30/11/2026", d: "Revisión de redacción de todo el manual: se eliminan enumeraciones de relleno, calcos y títulos repetidos, y se actualizan textos que habían quedado desfasados." },
     { v: "0.8", fecha: "30/11/2026", d: "Fotografía del autor." },
     { v: "0.7", fecha: "30/11/2026", d: "Base de conocimiento con siete artículos (KB-01 a KB-07). Nuevas guías HW-02, HW-03, SO-01 y RED-01. Bitácora con tres casos reales del LAB-03 en lugar del caso de ejemplo. Glosario ampliado a 35 términos." },
@@ -434,7 +437,25 @@ const DATA = {
             "Después usé esta tabla para escribir las guías del manual. HWiNFO y Prime95 son la base de la guía HW-02 de sobrecalentamiento, y MemTest86 y CrystalDiskInfo, de la HW-03 de pantallas azules."
           ] }
       ] },
-    { sesion: 2, estado: "pendiente" },
+    { n: 4, sesion: 2, titulo: "Memoria y lógica binaria", estado: "completada",
+      resumen: "Cuestionario sobre tipos de memoria, módulos DDR4 y DDR5 y compuertas lógicas básicas.",
+      actividades: [
+        { id: "LAB-04-A1", tipo: "Cuestionario", vista: "cuestionario", creado: "05/12/2026", publicado: "05/12/2026",
+          titulo: "Memoria, módulos y compuertas lógicas",
+          consigna: "Leer cada planteamiento y seleccionar la respuesta correcta.",
+          preguntas: [
+            ["¿La memoria USB se considera un tipo de memoria en una computadora?", "Sí, memoria secundaria", "Es almacenamiento externo de tipo flash. No es volátil: conserva los datos sin energía, igual que un disco."],
+            ["Indica la cantidad de pines en un módulo de memoria DDR5.", "288 pines", "Es la cifra del módulo DIMM de escritorio. El SO-DIMM de laptop tiene 262."],
+            ["Indica la cantidad de pines en un módulo de memoria DDR4.", "288 pines", "Tiene los mismos pines que DDR5, pero la muesca está en otra posición para que no se puedan intercambiar. El SO-DIMM de laptop tiene 260."],
+            ["La siguiente operación binaria «1 + 0 = 1», ¿a cuál compuerta lógica se aplica?", "OR", "La suma lógica da 1 si al menos una de las entradas vale 1."],
+            ["La siguiente operación binaria «1 · 0 = 0», ¿a cuál compuerta lógica se aplica?", "AND", "El producto lógico solo da 1 cuando las dos entradas valen 1."]
+          ],
+          fuentes: "Material de la sesión didáctica 2 (Funcionamiento interno del computador), UNETI. Especificaciones JEDEC de módulos DDR4 y DDR5.",
+          reflexion: [
+            "La pregunta de los pines fue la que más me sirvió. DDR4 y DDR5 tienen 288 pines, así que contar pines no basta para saber qué memoria acepta una placa. Lo que impide instalar la equivocada es la posición de la muesca, y en soporte eso evita forzar un módulo en la ranura que no le corresponde.",
+            "Las dos preguntas de compuertas conectan con el álgebra booleana de la Sesión 1. OR y AND son la suma y el producto lógicos, y con ellas se construyen la ALU y los circuitos de memoria que estudiamos en esta sesión."
+          ] }
+      ] },
     { sesion: 3, estado: "pendiente" },
     { sesion: 4, estado: "pendiente" },
     { sesion: 5, estado: "pendiente" }
@@ -1076,6 +1097,9 @@ const DATA = {
     { t: "Superposición", d: "Estado en el que un qubit combina 0 y 1 hasta que se mide." },
     { t: "TDP", d: "Potencia de diseño térmico. Calor en vatios que el enfriamiento debe disipar en uso sostenido." },
     { t: "TOPS", d: "Billones de operaciones por segundo. Mide la capacidad de una NPU." },
+    { t: "Compuerta lógica", d: "Circuito que aplica una operación booleana a una o más entradas binarias. Las básicas son AND, OR y NOT." },
+    { t: "DDR", d: "Double Data Rate. Tipo de memoria RAM que transfiere datos dos veces por ciclo de reloj. DDR4 y DDR5 son las generaciones actuales." },
+    { t: "DIMM y SO-DIMM", d: "Formatos de módulo de memoria: DIMM para escritorio (288 pines en DDR4 y DDR5) y SO-DIMM, más corto, para laptops (260 pines en DDR4 y 262 en DDR5)." },
     { t: "Zócalo", d: "Conector de la placa base donde se instala el procesador. Define qué modelos son compatibles." }
   ]
 };
@@ -1095,7 +1119,7 @@ const SECCIONES = [
 const LABS = () => DATA.sesiones.filter(l => l.n);
 const SESIONES = () => [1, 2, 3, 4, 5].map(n => {
   const labs = LABS().filter(l => l.sesion === n);
-  const estado = !labs.length ? "pendiente" : labs.every(l => l.estado === "completada") ? "completada" : "en-curso";
+  const estado = !labs.length ? "pendiente" : labs.every(l => l.estado === "completada") && !DATA.sesionesAbiertas.includes(n) ? "completada" : "en-curso";
   return { n, labs, estado };
 });
 const ESTADO = { "pendiente": ["Pendiente", ""], "en-curso": ["En curso", "warn"], "completada": ["Completada", "ok"] };
