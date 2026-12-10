@@ -1,6 +1,6 @@
 # Portafolio de Soporte Técnico
 
-Portafolio digital de Alfonzo Rojas para la unidad curricular Arquitectura del Computador (Ingeniería en Informática, UNETI). Funciona como manual de soporte técnico y bitácora de casos, y reúne los laboratorios de cada sesión didáctica.
+Portafolio digital de Alfonzo Rojas para la unidad curricular Arquitectura del Computador (Ingeniería en Informática, Universidad Nacional Experimental de las Telecomunicaciones e Informática, UNETI). Funciona como manual de soporte técnico y bitácora de casos, y reúne los laboratorios de cada sesión didáctica.
 
 Sitio publicado: https://vexxly.github.io/vexx-portfolio/
 
